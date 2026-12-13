@@ -62,7 +62,8 @@ test('warning is only audit annotation; it does not alter LIVE/UNKNOWN/OFFLINE',
 });
 test('seven-day rolling Artifact is the only upload and Pages cannot be touched',()=>{
  assert.match(workflow,/retention-days: 7/);
- assert.equal((workflow.match(/uses: actions\/upload-artifact@v4/g)||[]).length,1);
+ assert.equal((workflow.match(/uses: actions\/upload-artifact@/g)||[]).length,1);
+ assert.match(workflow,/uses: actions\/upload-artifact@[0-9a-f]{40}\s/);
  assert.doesNotMatch(workflow,/retention-days:\s*90|r27-jd-daily-|dailyupload|dailycheck/);
  assert.doesNotMatch(workflow,/deploy-pages|upload-pages-artifact|contents:\s*write|actions:\s*write/);
 });

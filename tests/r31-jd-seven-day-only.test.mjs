@@ -25,7 +25,8 @@ test('rolling state remains 7 days with exactly one artifact upload job',()=>{
  assert.match(x,/retention-days: 7/);
  assert.match(x,/r23-state\.json/);
  assert.match(x,/r23-summary\.json/);
- assert.equal((w.match(/uses: actions\/upload-artifact@v4/g)||[]).length,1);
+ assert.equal((w.match(/uses: actions\/upload-artifact@/g)||[]).length,1);
+ assert.match(w,/uses: actions\/upload-artifact@[0-9a-f]{40}\s/);
 });
 test('no date-dependent archive query consumes source availability',()=>{
  assert.equal((w.match(/actions\/artifacts\?name=/g)||[]).length,1);

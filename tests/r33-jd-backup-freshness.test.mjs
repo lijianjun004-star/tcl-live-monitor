@@ -93,7 +93,8 @@ test('read-only caller and called workflow, no Pages, never 90-day history',()=>
   assert.doesNotMatch(w,/contents:\s*write|actions:\s*write|deploy-pages|upload-pages-artifact|retention-days:\s*90/);
  }
  assert.match(canonical,/retention-days: 7/);
- assert.equal((canonical.match(/uses: actions\/upload-artifact@v4/g)||[]).length,1);
+ assert.equal((canonical.match(/uses: actions\/upload-artifact@/g)||[]).length,1);
+ assert.match(canonical,/uses: actions\/upload-artifact@[0-9a-f]{40}\s/);
 });
 test('PR/push only run offline tests; scheduled or manual backup is the only source path',()=>{
  assert.match(backup,/offline-quality:\s*\n\s+if: github\.event_name == 'push' \|\| github\.event_name == 'pull_request'/);

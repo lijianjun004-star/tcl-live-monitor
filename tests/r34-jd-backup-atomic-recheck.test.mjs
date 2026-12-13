@@ -106,6 +106,7 @@ test('read only, 7-day state only, no Pages or 90d archive',()=>{
  assert.match(primary,/permissions:\s*\n\s+contents: read\s*\n\s+actions: read/);
  assert.match(backup,/permissions:\s*\n\s+contents: read\s*\n\s+actions: read/);
  assert.match(primary,/retention-days: 7/);
- assert.equal((primary.match(/uses: actions\/upload-artifact@v4/g)||[]).length,1);
+ assert.equal((primary.match(/uses: actions\/upload-artifact@/g)||[]).length,1);
+ assert.match(primary,/uses: actions\/upload-artifact@[0-9a-f]{40}\s/);
  assert.doesNotMatch(primary+backup,/retention-days:\s*90|r27-jd-daily-|dailyupload|upload-pages-artifact|deploy-pages|contents:\s*write/);
 });
